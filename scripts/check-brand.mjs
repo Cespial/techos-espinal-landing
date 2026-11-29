@@ -8,11 +8,11 @@ const production=['espinalservicios.com','www.espinalservicios.com'].includes(or
 assert.ok(local||production,'Allowed origins: local preview or HTTPS espinalservicios.com/www.espinalservicios.com.');
 assert.ok(!origin.username&&!origin.password&&origin.pathname==='/'&&!origin.search&&!origin.hash,'Pass an origin without credentials, path, query, or fragment.');
 const scope=production?'production':'local';
-const routes=['/','/nosotros','/servicios/techos','/servicios/pintura','/servicios/plomeria','/cobertura','/cobertura/envigado','/servicios/techos/envigado','/blog','/blog/como-arreglar-gotera-techo','/privacidad','/terminos'];
+const routes=['/','/nosotros','/servicios/techos','/servicios/pintura','/servicios/plomeria','/cobertura','/cobertura/envigado','/servicios/techos/envigado','/blog','/blog/como-arreglar-gotera-techo','/privacidad','/terminos','/copropiedades','/empresas','/hogares','/contacto'];
 for(const path of routes){
  const response=await fetch(new URL(path,origin));assert.equal(response.status,200,path);const html=await response.text();
- assert.ok(/Espinal Multiservicios, inicio/.test(html),`${path}: accessible brand link`);
- assert.ok(/espinal-compact-color\.svg/.test(html),`${path}: compact signature`);
+ assert.ok(/Espinal Servicios, inicio/.test(html),`${path}: accessible brand link`);
+ assert.ok(/espinal-compact-(color|white)\.svg/.test(html),`${path}: compact signature`);
  for(const size of[16,20,24,32,48,96])assert.ok(html.includes(`/favicon-${size}.png`),`${path}: native favicon ${size}`);
  assert.ok(/apple-icon\.png/.test(html),`${path}: Apple icon`);assert.ok(/manifest\.webmanifest/.test(html),`${path}: manifest`);
  assert.ok(/href="\/icon\.svg"/.test(html),`${path}: SVG favicon declared`);

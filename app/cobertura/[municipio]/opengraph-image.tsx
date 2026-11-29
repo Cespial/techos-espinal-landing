@@ -4,7 +4,7 @@ import { OG_SIZE, OgFrame, loadOgAssets } from "@/components/og/shared";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt = "Espinal Multiservicios — cobertura local";
+export const alt = "Espinal Servicios — cobertura local";
 
 export function generateStaticParams() {
   return MUNICIPALITY_SEO.map((m) => ({ municipio: m.slug }));
@@ -23,7 +23,7 @@ export default async function Image({ params }: Props) {
     <OgFrame
       {...artwork}
       eyebrow={`${name} · Antioquia`}
-      title={`Multiservicios\nen ${name}`}
+      title={`Techos, pintura y plomería\nen ${name}`}
       subtitle={"Techos, pintura y plomería.\nVamos a tu casa o negocio."}
       imageFit="contain"
     />,

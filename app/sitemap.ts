@@ -38,6 +38,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
+    ...(["/copropiedades", "/empresas", "/hogares", "/contacto"] as const).map((path) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified: new Date("2026-11-29"),
+      changeFrequency: "monthly" as const,
+      priority: path === "/contacto" ? 0.6 : 0.9,
+    })),
     {
       url: SITE_URL,
       lastModified: contentDate,

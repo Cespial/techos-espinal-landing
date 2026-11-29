@@ -663,7 +663,7 @@ Son referencias del [catálogo de plomería](/servicios/plomeria). “Desde” i
 
 ## ¿Es una lista de precios de plomería para toda Colombia?
 
-No. La tabla reúne los precios base que **Espinal Multiservicios publica para su propia atención** en Medellín y las zonas indicadas en la página de [cobertura](/cobertura). No representa un promedio nacional, una tarifa oficial ni el precio de todos los plomeros de Colombia.
+No. La tabla reúne los precios base que **Espinal Servicios publica para su propia atención** en Medellín y las zonas indicadas en la página de [cobertura](/cobertura). No representa un promedio nacional, una tarifa oficial ni el precio de todos los plomeros de Colombia.
 
 Si comparas listas de distintas empresas, confirma la ciudad, la fecha, el servicio exacto y lo que incluye cada valor. Dos filas con el mismo nombre pueden contemplar actividades, repuestos y condiciones de acceso diferentes.
 

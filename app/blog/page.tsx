@@ -11,7 +11,7 @@ import MobileStickyBar from "@/components/local/MobileStickyBar";
 export const metadata: Metadata = {
   title: "Blog — Consejos de techos, pintura y plomería",
   description:
-    "Consejos prácticos sobre techos, pintura y plomería para tu casa o negocio en Medellín. Guías, precios y soluciones del equipo de Espinal Multiservicios.",
+    "Consejos prácticos sobre techos, pintura y plomería para tu casa o negocio en Medellín. Guías, precios y soluciones del equipo de Espinal Servicios.",
   openGraph: {
     type: "website",
     locale: "es_CO",

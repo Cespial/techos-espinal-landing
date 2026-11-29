@@ -10,6 +10,7 @@ import { buildOrganizationNode, buildPersonNode, WEBSITE_ID, ORGANIZATION_ID } f
 
 const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 import "./globals.css";
+import "./v6.css";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -30,40 +31,41 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
   title: {
-    default: "Techos, pintura y plomería a domicilio en Medellín | Espinal Multiservicios",
-    template: "%s | Espinal Multiservicios",
+    default: "Cubiertas y mantenimiento para edificios y empresas en Medellín | Espinal Servicios",
+    template: "%s | Espinal Servicios",
   },
   description:
-    "Reparamos techos, pintamos y arreglamos la plomería de tu casa o negocio en Medellín y Valle de Aburrá. Equipo de Henrry Espinal: visita gratis, precio por escrito y garantía firmada. Escríbenos por WhatsApp.",
+    "Mantenimiento de cubiertas, impermeabilización, canoas y trabajo en alturas para copropiedades, empresas y hogares en Medellín y el Valle de Aburrá. Inspección con informe fotográfico y cotización por escrito.",
   keywords: [
-    "multiservicios Medellín",
+    "mantenimiento de cubiertas Medellín",
+    "mantenimiento para copropiedades",
     "techos y cubiertas Medellín",
     "pintura y acabados Valle de Aburrá",
     "plomería Antioquia",
-    "espinal multiservicios",
+    "espinal servicios",
   ],
   openGraph: {
     type: "website",
     locale: "es_CO",
     url: SITE_URL,
-    siteName: "Espinal Multiservicios",
-    title: "Techos, pintura y plomería a domicilio en Medellín | Espinal Multiservicios",
+    siteName: "Espinal Servicios",
+    title: "Cubiertas y mantenimiento para edificios y empresas en Medellín | Espinal Servicios",
     description:
-      "Vamos a tu casa, revisamos gratis y te damos el precio por escrito. Equipo de Henrry Espinal, Medellín, Bello y Valle de Aburrá.",
+      "Cubiertas, impermeabilización y mantenimiento para copropiedades, empresas y hogares. Equipo de Henrry Espinal, Medellín y Valle de Aburrá.",
     images: [
       {
         url: "/og/og-default.png",
         width: 1200,
         height: 630,
-        alt: "Espinal Multiservicios en Medellín",
+        alt: "Espinal Servicios en Medellín",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Techos, pintura y plomería a domicilio en Medellín | Espinal Multiservicios",
+    title: "Cubiertas y mantenimiento para edificios y empresas en Medellín | Espinal Servicios",
     description:
-      "Vamos a tu casa, revisamos gratis y te damos el precio por escrito. Equipo de Henrry Espinal, Medellín, Bello y Valle de Aburrá.",
+      "Cubiertas, impermeabilización y mantenimiento para copropiedades, empresas y hogares. Equipo de Henrry Espinal, Medellín y Valle de Aburrá.",
     images: ["/og/og-default.png"],
   },
   robots: {

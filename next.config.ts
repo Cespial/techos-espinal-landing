@@ -14,6 +14,11 @@ const baseConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Video e imágenes de ambiente: nombres versionados, caché larga.
+        source: "/media/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         source: "/(.*)",
         headers: [
           { key: "X-Frame-Options", value: "DENY" },

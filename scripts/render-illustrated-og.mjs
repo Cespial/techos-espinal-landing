@@ -5,7 +5,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { createRequire, Module } from "node:module";
-import { resolve, dirname } from "node:path";
+import { resolve, dirname, join } from "node:path";
 import ts from "typescript";
 import React from "react";
 import { ImageResponse } from "next/og.js";
@@ -25,6 +25,11 @@ async function loadSource(relative) {
     const local = match[1].slice(2);
     const extension = local.startsWith("components/") ? ".tsx" : ".ts";
     dependencies[match[1]] = await loadSource(`${local}${extension}`);
+  }
+  // Dependencias relativas entre módulos de lib (p. ej. "./coverage-areas").
+  for (const match of compiled.outputText.matchAll(/require\("(\.\.?\/[^"]+)"\)/g)) {
+    const local = join(dirname(relative), match[1]);
+    dependencies[match[1]] = await loadSource(`${local}${local.startsWith("components/") ? ".tsx" : ".ts"}`);
   }
   const compiledModule = new Module(filename);
   compiledModule.filename = filename;
@@ -61,7 +66,7 @@ if (process.argv[2]) {
   for (const municipality of MUNICIPALITY_SEO) {
     const { fonts, ...artwork } = await loadOgAssets(`municipio-${municipality.slug}`);
     const response = new ImageResponse(React.createElement(OgFrame, {
-      ...artwork, eyebrow: `${municipality.name} · Antioquia`, title: `Multiservicios\nen ${municipality.name}`,
+      ...artwork, eyebrow: `${municipality.name} · Antioquia`, title: `Techos, pintura y plomería\nen ${municipality.name}`,
       subtitle: "Techos, pintura y plomería.\nVamos a tu casa o negocio.", imageFit: "contain",
     }), { ...OG_SIZE, fonts });
     await writeFile(resolve(proofDir, `${municipality.slug}.png`), Buffer.from(await response.arrayBuffer()));
