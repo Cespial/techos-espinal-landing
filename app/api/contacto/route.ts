@@ -18,16 +18,45 @@ function json(status: number, body: unknown) {
   return Response.json(body, { status, headers: noStore });
 }
 
+/**
+ * Lee el cuerpo con tope real: exige Content-Length, lo rechaza si declara de
+ * más y corta la lectura en cuanto los bytes recibidos pasan de `bodyMax`.
+ */
+async function readCapped(request: Request): Promise<Uint8Array | null> {
+  const declared = request.headers.get("content-length");
+  if (declared === null || !/^\d+$/.test(declared) || Number(declared) > LIMITS.bodyMax) return null;
+  if (!request.body) return new Uint8Array();
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > LIMITS.bodyMax) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
 export async function POST(request: Request) {
   const contentType = (request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
   if (contentType !== "application/json") return json(415, { ok: false, error: "unsupported_media_type" });
-  if (Number(request.headers.get("content-length") ?? "0") > LIMITS.bodyMax) return json(413, { ok: false, error: "payload_too_large" });
+  const bytes = await readCapped(request);
+  if (!bytes) return json(413, { ok: false, error: "payload_too_large" });
 
   let fields: Record<string, unknown>;
   try {
-    const raw = await request.text();
-    if (raw.length > LIMITS.bodyMax) return json(413, { ok: false, error: "payload_too_large" });
-    const parsed: unknown = JSON.parse(raw);
+    const parsed: unknown = JSON.parse(new TextDecoder().decode(bytes));
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("shape");
     fields = parsed as Record<string, unknown>;
   } catch {

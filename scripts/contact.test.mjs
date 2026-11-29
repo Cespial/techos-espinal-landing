@@ -5,6 +5,7 @@ import { processSubmission } from "../lib/contact/process.mjs";
 import { createRateLimiter } from "../lib/contact/rate-limit.mjs";
 import { createNonceStore, issueToken, resolveSecret } from "../lib/contact/token.mjs";
 import { validateLead } from "../lib/contact/validate.mjs";
+import { sheetSafe } from "../lib/contact/email.mjs";
 
 const ENV = { RESEND_API_KEY: "re_test", CONTACT_TO: "destino@example.com", CONTACT_FROM: "Formulario <f@example.com>", LEADS_SHEET_WEBHOOK: "https://sheet.example/hook", LEADS_SHEET_SECRET: "s", NODE_ENV: "test" };
 const NOW = 1_800_000_000_000;
@@ -98,4 +99,14 @@ test("el límite por IP corta al sexto envío en diez minutos", async () => {
     last = await processSubmission({ fields: lead({ [FIELD.token]: issueToken(resolveSecret(ENV), NOW - 10_000) }), ip: "3.3.3.3", env: ENV, limiter, nonces, fetchImpl: async () => ({ ok: true, status: 200 }), now: NOW, log: () => {} });
   }
   assert.equal(last.body.error, "rate_limited");
+});
+
+test("los valores que parecen fórmula llegan a la hoja como texto", async () => {
+  assert.equal(sheetSafe("=HYPERLINK(\"http://x\")"), "'=HYPERLINK(\"http://x\")");
+  assert.equal(sheetSafe("+573001234567"), "'+573001234567");
+  assert.equal(sheetSafe("Edificio Prueba"), "Edificio Prueba");
+  const { calls } = await run(lead({ [FIELD.name]: "=cmd|x", [FIELD.phone]: "+57 300 123 4567", [FIELD.message]: "@SUM(A1)" }));
+  const row = calls.find((c) => c.url.includes("sheet.example")).body.row;
+  assert.ok(row.includes("'=cmd|x") && row.includes("'+573001234567") && row.includes("'@SUM(A1)"));
+  assert.ok(row.every((value) => !/^[=+\-@]/.test(value)));
 });

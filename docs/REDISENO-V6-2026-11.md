@@ -19,7 +19,7 @@
 ## Para activar el formulario
 
 1. Crear la cuenta de Resend, verificar el dominio y definir en Vercel `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` y `CONTACT_FORM_SECRET`.
-2. Hoja de Google: publicar un Apps Script como aplicación web que reciba `{ secret, row }` por POST, valide `secret` y haga `appendRow(row)`. Definir `LEADS_SHEET_WEBHOOK` y `LEADS_SHEET_SECRET`.
+2. Hoja de Google: publicar un Apps Script como aplicación web que reciba `{ secret, row }` por POST, valide `secret` y haga `appendRow(row)`. Los valores que podrían leerse como fórmula llegan con un apóstrofo inicial. Definir `LEADS_SHEET_WEBHOOK` y `LEADS_SHEET_SECRET`.
 3. Columnas de la hoja, en orden: fecha, nombre, edificio o empresa, cargo, correo, teléfono, municipio, necesidad, página, detalle.
 
 Mientras no haya ningún canal configurado, el formulario muestra el enlace a WhatsApp.
