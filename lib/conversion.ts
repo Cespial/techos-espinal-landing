@@ -1,6 +1,6 @@
 import { COVERAGE_AREAS } from "./coverage-areas";
 
-export const COMPANY_NAME = "Espinal Multiservicios";
+export const COMPANY_NAME = "Espinal Servicios";
 export const SITE_URL = "https://espinalservicios.com";
 
 // Fecha estable de última actualización de contenido (para sitemap.lastModified).
@@ -15,14 +15,25 @@ export const DEFAULT_CITY = "Medellín / Valle de Aburrá";
 
 export const WA_BASE_URL = `https://wa.me/${WA_NUMBER}`;
 
-export const NAV_LINKS = [
-  { href: "/servicios/techos", label: "Techos" },
-  { href: "/servicios/pintura", label: "Pintura" },
-  { href: "/servicios/plomeria", label: "Plomería" },
-  { href: "/cobertura", label: "Cobertura" },
-  { href: "/blog", label: "Blog" },
-  { href: "/nosotros", label: "Henrry" },
-] as const;
+export type NavLink = { href: string; label: string; children?: readonly { href: string; label: string; detail: string }[] };
+
+export const NAV_LINKS: readonly NavLink[] = [
+  { href: "/copropiedades", label: "Copropiedades" },
+  { href: "/empresas", label: "Empresas" },
+  {
+    href: "/hogares",
+    label: "Hogares",
+    children: [
+      { href: "/servicios/techos", label: "Techos y cubiertas", detail: "Goteras, canoas, tejas e impermeabilización" },
+      { href: "/servicios/pintura", label: "Pintura y acabados", detail: "Interior, fachada, resanes y humedad" },
+      { href: "/servicios/plomeria", label: "Plomería", detail: "Fugas, destapes y grifería" },
+      { href: "/soluciones", label: "Soluciones", detail: "Problemas frecuentes con alcance y precio" },
+      { href: "/cobertura", label: "Cobertura", detail: "13 municipios del Valle de Aburrá y el Oriente" },
+    ],
+  },
+  { href: "/nosotros", label: "Nosotros" },
+  { href: "/blog", label: "Guías" },
+];
 
 export const LINE_OPTIONS = [
   { id: "techos", label: "Techos y cubiertas" },
@@ -348,9 +359,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "faq-7",
-    question: "¿Qué es Espinal Multiservicios?",
+    question: "¿Qué es Espinal Servicios?",
     answer:
-      "Espinal Multiservicios es una empresa de techos y cubiertas, pintura y acabados, y plomería a domicilio en Medellín y Valle de Aburrá, fundada y dirigida por Henrry Espinal. Nuestro equipo va a tu casa, revisa gratis, te da el precio por escrito y responde con garantía firmada. Atendemos el Valle de Aburrá y municipios del Oriente cercano, según disponibilidad.",
+      "Espinal Servicios es una empresa de techos y cubiertas, pintura y acabados, y plomería a domicilio en Medellín y Valle de Aburrá, fundada y dirigida por Henrry Espinal. Nuestro equipo va a tu casa, revisa gratis, te da el precio por escrito y responde con garantía firmada. Atendemos el Valle de Aburrá y municipios del Oriente cercano, según disponibilidad.",
   },
   {
     id: "faq-8",
@@ -404,7 +415,7 @@ export type WaLinkOptions = {
   municipio?: string;
   /** Nombre del servicio puntual ("Reparación de goteras"). */
   servicio?: string;
-  intent?: "cotizar" | "urgencia" | "duda" | "blog" | "composer";
+  intent?: "cotizar" | "urgencia" | "duda" | "blog" | "composer" | "empresa";
   /** Título del artículo (blog) o texto libre (composer). */
   context?: string;
 };
@@ -426,6 +437,9 @@ export function buildWaLink(o: WaLinkOptions = {}) {
       break;
     case "composer":
       msg = `Hola, ${o.context ?? "necesito una cotización"}${label ? ` Es sobre ${label}.` : ""}${where ? ` Estoy${where}.` : ""}`;
+      break;
+    case "empresa":
+      msg = `Hola, escribo de ${o.context ?? "una copropiedad o empresa"}${where}. Quiero solicitar una inspección de cubierta y conocer el plan de mantenimiento.`;
       break;
     case "duda":
       msg = `Hola, tengo una duda${label ? ` sobre ${label}` : ""}${where}. ¿Me ayudas?`;

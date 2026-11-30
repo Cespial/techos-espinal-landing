@@ -16,7 +16,7 @@ import { COVERAGE_AREAS, coverageHref } from "@/lib/coverage-areas";
 
 const TITLE = "Cobertura en Medellín y el Valle de Aburrá";
 const DESCRIPTION =
-  "Espinal Multiservicios atiende techos, pintura y plomería en Medellín y los municipios del Valle de Aburrá y el Oriente antioqueño. Encuentra tu municipio y cotiza por WhatsApp.";
+  "Espinal Servicios atiende techos, pintura y plomería en Medellín y los municipios del Valle de Aburrá y el Oriente antioqueño. Encuentra tu municipio y cotiza por WhatsApp.";
 
 export const metadata: Metadata = {
   title: TITLE,

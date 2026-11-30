@@ -8,16 +8,17 @@ type Props = WaLinkOptions & {
   source: CtaSource;
   pageType: PageType;
   label: string;
-  variant?: "primary" | "secondary" | "inline";
+  variant?: "primary" | "secondary" | "inline" | "pill";
   size?: "md" | "lg";
   className?: string;
 };
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa active:scale-[0.99]";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa active:scale-[0.99]";
 const VARIANT = {
   primary: "bg-wa text-white hover:bg-wa-hover shadow-[0_8px_24px_-12px_rgba(21,128,61,0.6)]",
   secondary: "border-2 border-wa bg-white text-wa-hover hover:bg-wa hover:text-white",
+  pill: "",
   inline: "text-wa-hover underline decoration-wa/40 underline-offset-4 hover:decoration-wa rounded-none",
 };
 const SIZE = { md: "min-h-11 px-4 text-sm", lg: "min-h-13 px-6 text-base" };
@@ -48,7 +49,7 @@ export default function WaButton({
           servicio: wa.servicio,
         })
       }
-      className={`${BASE} ${VARIANT[variant]} ${variant === "inline" ? "" : SIZE[size]} ${className}`}
+      className={variant === "pill" ? `v-btn v-btn--wa ${size === "lg" ? "" : "v-btn--sm"} ${className}` : `${BASE} ${VARIANT[variant]} ${variant === "inline" ? "" : SIZE[size]} ${className}`}
     >
       <WhatsAppIcon className={size === "lg" ? "h-5 w-5" : "h-4 w-4"} />
       {label}

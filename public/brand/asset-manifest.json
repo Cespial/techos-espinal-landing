@@ -5,91 +5,91 @@
       "source": "logos/espinal-horizontal-color.svg",
       "destination": "public/brand/espinal-horizontal-color.svg",
       "bytes": 7930,
-      "sha256": "6783c0d9b4c92ed52307bf303587127f7afc3d9b5b42cc0dcecd8146c603e9fd"
+      "sha256": "f4397ac1f1905c85b742304251f84f3aca2ef3805f62abebbd5007ea9633e191"
     },
     {
       "source": "logos/espinal-horizontal-black.svg",
       "destination": "public/brand/espinal-horizontal-black.svg",
       "bytes": 7930,
-      "sha256": "9c508cd118ea07d9f2c0cb898f48988b9373cf2eeb6b2037f17a48ed620be696"
+      "sha256": "2bdb014b5f751ed2024a99b962a4d9d882a61cb8b2f5492f6d6d977d0d06d192"
     },
     {
       "source": "logos/espinal-horizontal-white.svg",
       "destination": "public/brand/espinal-horizontal-white.svg",
       "bytes": 7930,
-      "sha256": "d00961ac80826cdafbdf414c24aa5e3ce6c5c7ef670e3539e778d074a8905401"
+      "sha256": "4c63e4e5aa62b6f2f382efb3aa8f12e37e926267ed1ad18c6bf3267ad1279e94"
     },
     {
       "source": "logos/espinal-compact-color.svg",
       "destination": "public/brand/espinal-compact-color.svg",
       "bytes": 3414,
-      "sha256": "5b5c08685288146e1b6b7f4e012845d8e07e8ee474036d51737c98dbc0930075"
+      "sha256": "5f2ce97d6216d388368be698d8b80b0d109a722bb870b7f9fe32d88c3721197c"
     },
     {
       "source": "logos/espinal-compact-black.svg",
       "destination": "public/brand/espinal-compact-black.svg",
       "bytes": 3414,
-      "sha256": "0852dd7481b38f3daf345723c5948be6b17548045ebb51853e69bc7af27b2911"
+      "sha256": "73a86a9cf719871e0c654411dfd7b40f5a524f4bee23f248136ae4e8133f95ef"
     },
     {
       "source": "logos/espinal-compact-white.svg",
       "destination": "public/brand/espinal-compact-white.svg",
       "bytes": 3414,
-      "sha256": "ce256c7605f0164cdd08ebf0d484dd7c97611d05d74f88533b69ed6019f9895b"
+      "sha256": "b823a938a447a7837ae697c876ede43897c767752c74e2f0a6c23997ec21b2c6"
     },
     {
       "source": "logos/espinal-stacked-color.svg",
       "destination": "public/brand/espinal-stacked-color.svg",
       "bytes": 7948,
-      "sha256": "202a3c79b8a1907ea06fb3be1ebf4ec1c09b3187b8a8e381b8149fea769af717"
+      "sha256": "6dae1659c1180eebc676834a862b1ad2ac75202f9cb228d8fb921483a49b3e8c"
     },
     {
       "source": "logos/espinal-stacked-black.svg",
       "destination": "public/brand/espinal-stacked-black.svg",
       "bytes": 7948,
-      "sha256": "a99e1604f03ff227a4ac15df56032dbf34dd2e221481b1ddeaf9676289db7b97"
+      "sha256": "1f7f67cc9abb1623c471efa8d6d83704cffcf7e979735df78f0d836f8366be2a"
     },
     {
       "source": "logos/espinal-stacked-white.svg",
       "destination": "public/brand/espinal-stacked-white.svg",
       "bytes": 7948,
-      "sha256": "ee0c92610874d5e03390e318a191a9c48880391d5237f2e224275719082d2f67"
+      "sha256": "cc9801d206f22d0da0b50b57ddb66a5fab75863a62cad4a32bd94f6628a61201"
     },
     {
       "source": "logos/espinal-wordmark-color.svg",
       "destination": "public/brand/espinal-wordmark-color.svg",
       "bytes": 3132,
-      "sha256": "dca1061c1ca03bb789cba1b21ca1e57797daba5e47464b7227ca82c873ba7db7"
+      "sha256": "b45a7a3d5b78c34b496b7717013c1f1f2ca72d95239833aa9d39db3b22f6b631"
     },
     {
       "source": "logos/espinal-wordmark-black.svg",
       "destination": "public/brand/espinal-wordmark-black.svg",
       "bytes": 3132,
-      "sha256": "ac576159f931ad6fedc30c97f0383ceea1c508db6a94c8d6a6db901717e39696"
+      "sha256": "ea439c87c96b4b3cc37636f59c0a4fcbb2f28e459d4656d451c05992d234ba67"
     },
     {
       "source": "logos/espinal-wordmark-white.svg",
       "destination": "public/brand/espinal-wordmark-white.svg",
       "bytes": 3132,
-      "sha256": "c08165dc9529eb7fb659d32f428c9b3f2e66a767545102c0e8e12668fffc6fe4"
+      "sha256": "2f1b3cb48847087bcca7d3aaf020730fa79674a1cc9963c166724abf232f3703"
     },
     {
       "source": "logos/espinal-symbol-color.svg",
       "destination": "public/brand/espinal-symbol-color.svg",
       "bytes": 437,
-      "sha256": "4024fd1c613a3231b5eb60c49658c3e0758b33e9c093bba6330dadb25794928a"
+      "sha256": "5d8f1979d179fb5c1a7121683ba47130805d0e8d3fd8cf322ec2875e10cea662"
     },
     {
       "source": "logos/espinal-symbol-black.svg",
       "destination": "public/brand/espinal-symbol-black.svg",
       "bytes": 437,
-      "sha256": "bf7c65bd3158770e37bb3d7de8422e5a7183ef4f2bb6b67037750cbe1346980d"
+      "sha256": "87117e74f2cffbab2de55d06a968387900c49c9eef9ceef180bc7bb1a5497779"
     },
     {
       "source": "logos/espinal-symbol-white.svg",
       "destination": "public/brand/espinal-symbol-white.svg",
       "bytes": 437,
-      "sha256": "648172edfd2ad5a8ddfb17c795d41e92a3f643ec7f32267d8bc9e2749b492163"
+      "sha256": "8cc7f285ad6cdb1b4fedde4b428fcb72ca2d55ff63cc339a4d5c08d4293e7a84"
     },
     {
       "source": "icons/techos.svg",
@@ -149,7 +149,7 @@
       "source": "favicons/icon.svg",
       "destination": "app/icon.svg",
       "bytes": 451,
-      "sha256": "fb91d65c4703dde3375130db9b0234b291a19807ca1626a9b5fb9d01c62c2177"
+      "sha256": "22edd2755170afbe39de50a21a497493b66ceff0be202e020bf2421a547a4b55"
     },
     {
       "source": "favicons/favicon.ico",
@@ -226,38 +226,38 @@
     {
       "source": "scripts/render-illustrated-og.mjs:og-default.png",
       "destination": "public/og/og-default.png",
-      "bytes": 39062,
-      "sha256": "c01f420aea368de4e3d7f33d12adf50e591db35101f40e49cd5abc2a0a781baf"
+      "bytes": 38375,
+      "sha256": "13da5632caabc07aae4bb99086049eaba2edd20638e865bed8a03d9fed36c512"
     },
     {
       "source": "scripts/render-illustrated-og.mjs:og-techos.png",
       "destination": "public/og/og-techos.png",
-      "bytes": 151037,
-      "sha256": "7830d2e04e34ff8dc56f446ef6b897c389e34e81349159e5756f6cf40832153d"
+      "bytes": 152234,
+      "sha256": "a0b15301b9fde9c3cb2ffdf7da1d082c0f96c2242d6bfb0d1845b491f344da66"
     },
     {
       "source": "scripts/render-illustrated-og.mjs:og-pintura.png",
       "destination": "public/og/og-pintura.png",
-      "bytes": 46766,
-      "sha256": "93a7dc3324cca737155cd8e05953f77be46585cdc1b1c6790a863d2f1109dd4d"
+      "bytes": 45026,
+      "sha256": "b57e98c3a89f7a438b5c19dcf1b33f57694d152d5c1f73b55219b73b5a3f51f9"
     },
     {
       "source": "scripts/render-illustrated-og.mjs:og-plomeria.png",
       "destination": "public/og/og-plomeria.png",
-      "bytes": 51813,
-      "sha256": "94cbd0d3de90dbe7bfa4884b0d2399e4f41c0b5b0189dc4cdc9f84090b0647bc"
+      "bytes": 52405,
+      "sha256": "11b6b7cc6e081bc20abf3c389e48e247a6416c88986a6ba5d879c25bd1d12f93"
     },
     {
       "source": "logos/espinal-symbol-color.svg",
       "destination": "public/logo-espinal.svg",
       "bytes": 437,
-      "sha256": "4024fd1c613a3231b5eb60c49658c3e0758b33e9c093bba6330dadb25794928a"
+      "sha256": "5d8f1979d179fb5c1a7121683ba47130805d0e8d3fd8cf322ec2875e10cea662"
     },
     {
       "source": "logos/espinal-horizontal-color.svg",
       "destination": "public/logo-espinal-horizontal.svg",
       "bytes": 7930,
-      "sha256": "6783c0d9b4c92ed52307bf303587127f7afc3d9b5b42cc0dcecd8146c603e9fd"
+      "sha256": "f4397ac1f1905c85b742304251f84f3aca2ef3805f62abebbd5007ea9633e191"
     },
     {
       "source": "tokens/brand.json",
@@ -268,8 +268,8 @@
     {
       "source": "scripts/render-illustrated-og.mjs:og-blog-servicios.png",
       "destination": "public/og/og-blog-servicios.png",
-      "bytes": 37349,
-      "sha256": "3834a5c828fccd969bbba8b9d3301c1f62a8201777466de3a2abaf31061c0b1a"
+      "bytes": 38145,
+      "sha256": "928dc5fda1fa55ea7fc9666936f00e6688752a5e40b414362089f2d4d41b4f13"
     }
   ]
 }

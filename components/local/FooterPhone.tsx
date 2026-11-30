@@ -10,7 +10,7 @@ export default function FooterPhone() {
   return (
     <a
       href={`tel:${PHONE_E164}`}
-      className="font-semibold text-slate-900 hover:underline"
+      className="font-semibold hover:underline"
       onClick={() => trackCall({ source: "footer", ...trackingContextFromPath(pathname) })}
     >
       {PHONE_DISPLAY}

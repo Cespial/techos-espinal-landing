@@ -7,13 +7,14 @@ import type { ServiceLineId } from "./conversion";
 const CTA_SOURCES = [
   "hero", "header", "sticky_bar", "fab", "service_card", "process", "owner",
   "trust", "coverage", "faq", "composer", "final_cta", "footer", "blog_inline",
-  "blog_sticky", "blog_banner", "emergency",
+  "blog_sticky", "blog_banner", "emergency", "lead_form", "audience_card",
 ] as const;
 export type CtaSource = (typeof CTA_SOURCES)[number];
 
 const PAGE_TYPES = [
   "home", "servicio", "servicio_municipio", "cobertura", "cobertura_index",
   "nosotros", "blog", "blog_index", "solucion", "soluciones_index", "legal",
+  "b2b", "hogares", "contacto",
 ] as const;
 export type PageType = (typeof PAGE_TYPES)[number];
 
@@ -111,6 +112,10 @@ export function trackingContextFromPath(pathname: string | null): Omit<CtaParams
     case "soluciones": return { page_type: first ? "solucion" : "soluciones_index", linea: SOLUTION_LINES[first] ?? "general", municipio: "general" };
     case "blog": return { page_type: first ? "blog" : "blog_index", linea: "general", municipio: "general" };
     case "nosotros": return { page_type: "nosotros", linea: "general", municipio: "general" };
+    case "copropiedades":
+    case "empresas": return { page_type: "b2b", linea: "general", municipio: "general" };
+    case "hogares": return { page_type: "hogares", linea: "general", municipio: "general" };
+    case "contacto": return { page_type: "contacto", linea: "general", municipio: "general" };
     default: return { page_type: "legal", linea: "general", municipio: "general" };
   }
 }
@@ -128,7 +133,7 @@ export function gtag() {
   win.dataLayer.push(arguments);
 }
 
-function send(eventName: "cta_whatsapp_click" | "cta_call_click", params: CtaParams) {
+function send(eventName: "cta_whatsapp_click" | "cta_call_click" | "lead_form_submit", params: CtaParams) {
   try {
     const payload = normalizeCtaParams(params);
     if (!payload) return;
@@ -140,3 +145,5 @@ function send(eventName: "cta_whatsapp_click" | "cta_call_click", params: CtaPar
 
 export const trackWhatsApp = (params: CtaParams) => send("cta_whatsapp_click", params);
 export const trackCall = (params: CtaParams) => send("cta_call_click", params);
+/** Solicitud enviada por formulario. Sin nombre, correo, teléfono ni texto: solo el contexto. */
+export const trackLeadForm = (params: CtaParams) => send("lead_form_submit", params);

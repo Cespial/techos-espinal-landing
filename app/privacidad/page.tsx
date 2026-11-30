@@ -8,7 +8,7 @@ import Breadcrumbs from "@/components/local/Breadcrumbs";
 export const metadata: Metadata = {
   title: "Política de privacidad",
   description:
-    "Conoce cómo Espinal Multiservicios trata los datos personales que recibimos por WhatsApp, llamada o formulario.",
+    "Conoce cómo Espinal Servicios trata los datos personales que recibimos por WhatsApp, llamada o formulario.",
   alternates: { canonical: `${SITE_URL}/privacidad` },
   robots: { index: false, follow: true },
   openGraph: { images: [{ url: "/og/og-default.png", width: 1200, height: 630 }] },
@@ -28,7 +28,9 @@ export default function PrivacidadPage() {
           <h2 className="text-xl font-bold tracking-tight text-slate-900">1. Información que recopilamos</h2>
           <p className="mt-3">
             Cuando nos contactas, podemos recibir datos como nombre, teléfono, municipio, tipo de
-            servicio solicitado y nivel de urgencia. Esta información la entregas de forma voluntaria.
+            servicio solicitado y nivel de urgencia. Si usas el formulario de solicitud, también
+            recibimos tu correo, tu cargo y el nombre del edificio o la empresa. Esta información la
+            entregas de forma voluntaria y con tu autorización, conforme a la Ley 1581 de 2012.
           </p>
         </section>
 
@@ -36,7 +38,9 @@ export default function PrivacidadPage() {
           <h2 className="text-xl font-bold tracking-tight text-slate-900">2. Uso de la información</h2>
           <p className="mt-3">
             Usamos estos datos para responder solicitudes, coordinar inspecciones técnicas, enviar
-            cotizaciones y hacer seguimiento del servicio. No comercializamos tu información personal.
+            cotizaciones y hacer seguimiento del servicio. Las solicitudes del formulario llegan al
+            correo del equipo y quedan en un registro interno de solicitudes. No comercializamos tu
+            información personal.
           </p>
         </section>
 
@@ -67,7 +71,8 @@ export default function PrivacidadPage() {
         <section>
           <h2 className="text-xl font-bold tracking-tight text-slate-900">6. Tus derechos</h2>
           <p className="mt-3">
-            Puedes solicitar actualización o eliminación de tus datos contactándonos por WhatsApp.
+            Puedes conocer, actualizar o pedir la eliminación de tus datos, y retirar tu autorización,
+            escribiéndonos por WhatsApp. También puedes pedir que no te contactemos de nuevo.
             Revisaremos tu solicitud en un plazo razonable.
           </p>
         </section>

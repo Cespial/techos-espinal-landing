@@ -1,16 +1,17 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { BRAND, INK } from "@/lib/brand";
-import { BRAND_HORIZONTAL } from "@/lib/brand-layout";
+import { BRAND_COMPACT } from "@/lib/brand-layout";
 import { PHONE_DISPLAY, SITE_URL } from "@/lib/conversion";
 
 export const OG_SIZE = { width: 1200, height: 630 };
+const LOGO_HEIGHT = 60;
 
 /** Embedded fonts and artwork keep build-time rendering independent of the network. */
 export async function loadOgAssets(imageName: string) {
   const [m600, m700, m800, logo, illustration] = await Promise.all([
     ...[600, 700, 800].map((weight) => readFile(join(process.cwd(), `assets/fonts/manrope-${weight}.woff`))),
-    readFile(join(process.cwd(), "public/brand/espinal-horizontal-color.svg")),
+    readFile(join(process.cwd(), "public/brand/espinal-compact-color.svg")),
     readFile(join(process.cwd(), "assets/og", `${imageName}.jpg`)),
   ]);
   return {
@@ -47,7 +48,8 @@ export function OgFrame({ eyebrow, title, subtitle, logo, illustration, imageFit
       <div style={{ display: "flex", flexDirection: "column", width: 732, padding: "48px 40px 44px 64px" }}>
         {/* Exact outlined brand master: the emblem and custom wordmark are never redrawn here. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo} alt="" width={300} height={300 * BRAND_HORIZONTAL.height / BRAND_HORIZONTAL.width} />
+        <img src={logo} alt="" width={LOGO_HEIGHT * BRAND_COMPACT.width / BRAND_COMPACT.height} height={LOGO_HEIGHT} />
+        <div style={{ display: "flex", marginTop: 6, marginLeft: BRAND_COMPACT.wordmarkOffset * LOGO_HEIGHT / BRAND_COMPACT.height, fontSize: 15, fontWeight: 700, letterSpacing: "0.16em" }}>SERVICIOS</div>
         <div style={{ display: "flex", marginTop: 34, fontSize: 20, fontWeight: 800, color: BRAND }}>{eyebrow}</div>
         <div style={{ display: "flex", whiteSpace: "pre-wrap", marginTop: 17, fontSize: 56, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.08 }}>{title}</div>
         <div style={{ display: "flex", whiteSpace: "pre-wrap", marginTop: 22, maxWidth: 570, fontSize: 24, fontWeight: 600, color: "#5C646B", lineHeight: 1.4 }}>{subtitle}</div>
@@ -68,8 +70,8 @@ export function OgFrame({ eyebrow, title, subtitle, logo, illustration, imageFit
 export const STATIC_OG_CARDS = [
   {
     file: "og-default.png", image: "og-fondo", imagePosition: "right" as const,
-    eyebrow: "Medellín y Valle de Aburrá", title: "Techos, pintura\ny plomería a domicilio",
-    subtitle: "Henrry Espinal y su equipo.\nVisita gratis y precio por escrito.",
+    eyebrow: "Medellín y Valle de Aburrá", title: "Cubiertas y\nmantenimiento",
+    subtitle: "Para copropiedades, empresas y hogares.\nInspección con informe y precio por escrito.",
   },
   {
     file: "og-techos.png", image: "linea-techos",

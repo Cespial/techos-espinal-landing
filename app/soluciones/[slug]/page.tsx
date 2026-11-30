@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       type: "website",
       locale: "es_CO",
-      images: [{ url: image, width: 1200, height: 630, alt: `Espinal Multiservicios: ${solution.name.toLowerCase()}` }],
+      images: [{ url: image, width: 1200, height: 630, alt: `Espinal Servicios: ${solution.name.toLowerCase()}` }],
     },
     twitter: { card: "summary_large_image", title: solution.title, description: solution.description, images: [image] },
   };
