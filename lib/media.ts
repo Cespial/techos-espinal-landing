@@ -9,20 +9,23 @@ export type VideoSet = { poster: string; sources: VideoSource[] };
 
 const MOBILE = "(max-width: 760px)";
 
-function videoSet(name: string): VideoSet {
+// Los archivos de /media se sirven con caché inmutable: al cambiar un montaje se
+// cambia su versión en el nombre (hero-v2-…), nunca se sobreescribe el archivo.
+function videoSet(name: string, version: string): VideoSet {
+  const file = `${name}-${version}`;
   return {
-    poster: `/media/${name}-poster`,
+    poster: `/media/${file}-poster`,
     sources: [
-      { src: `/media/${name}-480.mp4`, type: "video/mp4", media: MOBILE },
-      { src: `/media/${name}-av1.mp4`, type: 'video/mp4; codecs="av01.0.08M.08"' },
-      { src: `/media/${name}-hevc.mp4`, type: 'video/mp4; codecs="hvc1"' },
-      { src: `/media/${name}.mp4`, type: "video/mp4" },
+      { src: `/media/${file}-720.mp4`, type: "video/mp4", media: MOBILE },
+      { src: `/media/${file}-av1.mp4`, type: 'video/mp4; codecs="av01.0.08M.08"' },
+      { src: `/media/${file}-hevc.mp4`, type: 'video/mp4; codecs="hvc1"' },
+      { src: `/media/${file}.mp4`, type: "video/mp4" },
     ],
   };
 }
 
-export const HERO_VIDEO = videoSet("hero");
-export const VALLE_VIDEO = videoSet("valle");
+export const HERO_VIDEO = videoSet("hero", "v2");
+export const VALLE_VIDEO = videoSet("valle", "v2");
 
 export type Still = { src: string; alt: string };
 
