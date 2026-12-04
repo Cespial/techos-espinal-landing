@@ -54,10 +54,11 @@ export const metadata: Metadata = {
       "Cubiertas, impermeabilización y mantenimiento para copropiedades, empresas y hogares. Equipo de Henrry Espinal, Medellín y Valle de Aburrá.",
     images: [
       {
-        url: "/og/og-default.png",
+        url: "/og/og-portada-v2.jpg",
         width: 1200,
         height: 630,
-        alt: "Espinal Servicios en Medellín",
+        type: "image/jpeg",
+        alt: "Espinal Servicios: cubiertas y mantenimiento en Medellín y el Valle de Aburrá",
       },
     ],
   },
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     title: "Cubiertas y mantenimiento para edificios y empresas en Medellín | Espinal Servicios",
     description:
       "Cubiertas, impermeabilización y mantenimiento para copropiedades, empresas y hogares. Equipo de Henrry Espinal, Medellín y Valle de Aburrá.",
-    images: ["/og/og-default.png"],
+    images: ["/og/og-portada-v2.jpg"],
   },
   robots: {
     index: true,

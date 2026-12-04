@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url, languages: { "es-CO": url, "x-default": url } },
-  openGraph: { title, description, url, type: "website", locale: "es_CO", images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Espinal Servicios: soluciones para tu hogar" }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/og/og-default.png"] },
+  openGraph: { title, description, url, type: "website", locale: "es_CO", images: [{ url: "/og/og-portada-v2.jpg", width: 1200, height: 630, alt: "Espinal Servicios: soluciones para tu hogar" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og/og-portada-v2.jpg"] },
 };
 
 export default function SolutionsPage() {

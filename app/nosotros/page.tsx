@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/nosotros`,
     type: "profile",
     locale: "es_CO",
-    images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: TITLE }],
+    images: [{ url: "/og/og-portada-v2.jpg", width: 1200, height: 630, alt: TITLE }],
   },
 };
 

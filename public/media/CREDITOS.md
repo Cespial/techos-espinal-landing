@@ -38,3 +38,4 @@ H.264 (crf 28) y 480p (libx264, crf 31). Pósteres con sharp en 828, 1280 y 1920
 - `impermeabilizacion.webp`: https://www.pexels.com/video/6159963/
 - `plataforma.webp`: https://www.pexels.com/video/20678104/
 - `cubierta-teja.webp`: https://www.pexels.com/video/3398891/
+- `og/og-portada-v2.jpg` (tarjeta para WhatsApp y redes, `scripts/render-photo-og.mjs`): primer cuadro del montaje `hero`, https://www.pexels.com/video/19582357/
