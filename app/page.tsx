@@ -21,11 +21,27 @@ const TITLE = "Cubiertas y mantenimiento para edificios y empresas en Medellín"
 const DESCRIPTION =
   "Mantenimiento de cubiertas, impermeabilización, canoas y trabajo en alturas para copropiedades, empresas y hogares en Medellín y el Valle de Aburrá. Inspección con informe fotográfico y cotización por escrito.";
 
+const SHARE_TITLE = `${COMPANY_NAME} · Cubiertas y mantenimiento en Medellín`;
+const SHARE_DESCRIPTION =
+  "Impermeabilización, canoas y trabajo en alturas. Inspección con informe fotográfico y cotización por escrito.";
+const SHARE_IMAGE_ALT = "Espinal Servicios: cubiertas y mantenimiento para edificios, empresas y hogares en Medellín y el Valle de Aburrá";
+
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | ${COMPANY_NAME}` },
   description: DESCRIPTION,
   alternates: { canonical: SITE_URL },
-  openGraph: { title: `${TITLE} | ${COMPANY_NAME}`, description: DESCRIPTION, url: SITE_URL, images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Espinal Servicios en Medellín" }] },
+  // La vista previa de WhatsApp corta el título y la descripción a unas dos líneas:
+  // van más cortos que los de buscadores y con la marca primero.
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    siteName: COMPANY_NAME,
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    url: SITE_URL,
+    images: [{ url: "/og/og-portada-v2.jpg", width: 1200, height: 630, type: "image/jpeg", alt: SHARE_IMAGE_ALT }],
+  },
+  twitter: { card: "summary_large_image", title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: ["/og/og-portada-v2.jpg"] },
 };
 
 const businessSchema = {

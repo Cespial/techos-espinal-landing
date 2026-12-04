@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/hogares` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/hogares`, images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Espinal Servicios en Medellín" }] },
+  openGraph: { type: "website", locale: "es_CO", siteName: "Espinal Servicios", title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/hogares`, images: [{ url: "/og/og-portada-v2.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Espinal Servicios: cubiertas y mantenimiento en Medellín y el Valle de Aburrá" }] },
 };
 
 export default function HogaresPage() {
