@@ -34,6 +34,9 @@ export default function HeroVideo({ poster, sources, lazy = false }: Props) {
     if (!video || !picked) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = !lazy;
+    // Se muestra solo cuando de verdad avanza: mientras carga se ve el póster (mismo cuadro).
+    const ready = () => video.setAttribute("data-ready", "");
+    video.addEventListener("playing", ready);
     const sync = () => {
       if (reduce.matches || !visible) video.pause();
       else void video.play().catch(() => {});
@@ -54,6 +57,7 @@ export default function HeroVideo({ poster, sources, lazy = false }: Props) {
     }
     return () => {
       reduce.removeEventListener("change", sync);
+      video.removeEventListener("playing", ready);
       observer?.disconnect();
     };
   }, [picked, lazy]);
@@ -68,7 +72,7 @@ export default function HeroVideo({ poster, sources, lazy = false }: Props) {
         <img src={`${poster}.jpg`} alt="" width={1920} height={1080} decoding="async" loading={lazy ? "lazy" : "eager"} fetchPriority={lazy ? "low" : "high"} />
       </picture>
       {picked && (
-        <video ref={ref} muted loop playsInline preload={lazy ? "none" : "metadata"} poster={`${poster}.jpg`}>
+        <video ref={ref} muted loop playsInline preload={lazy ? "none" : "auto"} poster={`${poster}.jpg`}>
           {picked.map((s) => (
             <source key={s.src} src={s.src} type={s.type} />
           ))}

@@ -4,11 +4,15 @@ Material de archivo de Pexels (licencia Pexels: uso comercial sin atribución ob
 Se usa como ambiente del sitio. **No representa trabajos realizados por Espinal Servicios.**
 Las fotos de trabajos propios entran solo por `RECENT_WORK` en `lib/owner.ts`.
 
-Procesado: tramos de 2 a 3 s por toma, 1080p a 30 fps, sin audio, con un ajuste leve de
-saturación y contraste. Exportado en AV1 (svt, crf 45), HEVC (x265, crf 28, hvc1),
-H.264 (crf 28) y 480p (libx264, crf 31). Pósteres con sharp en 828, 1280 y 1920 px.
+Procesado (v2, 29-nov-2026): desde los originales 4K, 1080p a 30 fps sin audio y sin cuadros
+repetidos. Las tomas grabadas a 24 o 25 fps se re-temporizan cuadro a cuadro a 30 fps (quedan en
+cámara lenta suave de 0,8×) en lugar de duplicar cuadros. Fundido entre tomas (0,4 s en `hero`,
+0,6 s en `valle`) y bucle sin costura. Exportado en AV1 (svt, crf 38, tope 1,8 Mbps),
+HEVC (x265, crf 26, tope 2 Mbps, hvc1), H.264 (crf 23, tope 2,6 Mbps) y 720p para móvil
+(crf 25, tope 0,85 Mbps). Pósteres del primer cuadro con `scripts/hero-posters.mjs`.
+Los archivos llevan versión en el nombre (`hero-v2-…`) porque `/media` se sirve con caché inmutable.
 
-## Montaje `hero` (10 tomas de 2 s)
+## Montaje `hero` (10 tomas de 2,4 s con fundido; 20 s)
 
 1. https://www.pexels.com/video/19582357/ · cubierta de teja de barro, vista cenital
 2. https://www.pexels.com/video/19380862/ · aplicación de manto con soplete
@@ -21,7 +25,7 @@ H.264 (crf 28) y 480p (libx264, crf 31). Pósteres con sharp en 828, 1280 y 1920
 9. https://www.pexels.com/video/3061263/ · cubierta plana, vista aérea
 10. https://www.pexels.com/video/7983305/ · tejas de barro en carretilla
 
-## Montaje `valle` (5 tomas de 3 s, Medellín)
+## Montaje `valle` (5 tomas de 3,6 s con fundido, Medellín; 15 s)
 
 1. https://www.pexels.com/video/31646890/
 2. https://www.pexels.com/video/15099202/
